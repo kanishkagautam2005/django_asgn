@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config
 import cloudinary
 import cloudinary.uploader
 import cloudinary.api
@@ -23,12 +24,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!#b+2h5gz7h^48_e&cn!1g)a^zsb93%s6@+op-g!b3=1q5*e^h'
+SECRET_KEY = config('SECRET_KEY', default='django-insecure-!#b+2h5gz7h^48_e&cn!1g)a^zsb93%s6@+op-g!b3=1q5*e^h')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=lambda v: [s.strip() for s in v.split(',')])
 
 
 # Application definition
@@ -129,18 +130,15 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 cloudinary.config(
-    cloud_name = 'dmnmtzjqu',
-    api_key = '167359217658277',
-    api_secret = 'ONEoKxzG_nHOCKmdrXsdo3riE2Q'
+    cloud_name = config('CLOUDINARY_CLOUD_NAME', default=''),
+    api_key = config('CLOUDINARY_API_KEY', default=''),
+    api_secret = config('CLOUDINARY_API_SECRET', default='')
 )
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-
 CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': 'dmnmtzjqu',
-    'API_KEY': '167359217658277',
-    'API_SECRET': 'ONEoKxzG_nHOCKmdrXsdo3riE2Q',
+    'CLOUD_NAME': config('CLOUDINARY_CLOUD_NAME', default=''),
+    'API_KEY': config('CLOUDINARY_API_KEY', default=''),
+    'API_SECRET': config('CLOUDINARY_API_SECRET', default=''),
 }
 
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
